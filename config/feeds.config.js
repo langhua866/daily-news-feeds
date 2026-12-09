@@ -13,7 +13,7 @@ const sources = [
   {
     id: 'apnews',
     label: 'AP News',
-    route: '/apnews/topics/ap-top-news',
+    route: '/apnews/rss',
     category: 'wire',
     enabled: true,
   },
@@ -41,14 +41,14 @@ const sources = [
   {
     id: 'aljazeera',
     label: 'Al Jazeera',
-    route: '/aljazeera/news',
+    route: '/aljazeera/english/news',
     category: 'world',
     enabled: true,
   },
   {
     id: 'hackernews',
     label: 'Hacker News',
-    route: '/hackernews/top',
+    route: '/hackernews/best',
     category: 'tech',
     enabled: true,
   },

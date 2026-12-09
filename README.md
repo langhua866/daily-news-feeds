@@ -21,12 +21,12 @@
 | 源 | 路由 | 状态 |
 |---|---|---|
 | Reuters | `/reuters/my-news` | 需 `REUTERS_AUTH_TOKEN` |
-| AP News | `/apnews/topics/ap-top-news` | 开启 |
+| AP News | `/apnews/rss` | 开启 |
 | TechCrunch | `/techcrunch/news` | 开启 |
 | The Verge | `/theverge` | 开启 |
 | WIRED | `/wired/tag/artificial-intelligence` | 开启 |
-| Al Jazeera | `/aljazeera/news` | 开启 |
-| Hacker News | `/hackernews/top` | 开启 |
+| Al Jazeera | `/aljazeera/english/news` | 开启 |
+| Hacker News | `/hackernews/best` | 开启 |
 
 ## 设置
 
