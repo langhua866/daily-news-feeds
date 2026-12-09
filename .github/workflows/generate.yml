@@ -76,3 +76,4 @@ jobs:
         uses: actions/deploy-pages@v4
 
 # force rebuild after route fix
+# force rebuild after Reuters preferences set
