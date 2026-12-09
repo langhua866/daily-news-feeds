@@ -11,6 +11,14 @@ const sources = [
     note: 'Requires REUTERS_AUTH_TOKEN (Reuters logged-in rt_token).',
   },
   {
+    id: 'bloomberg',
+    label: 'Bloomberg',
+    route: '/bloomberg',
+    category: 'wire',
+    enabled: true,
+    note: 'Default News site feed. Main-repo route supports site IDs: politics/business/markets/technology/wealth/bview/businessweek/economics/industries/crypto.',
+  },
+  {
     id: 'apnews',
     label: 'AP News',
     route: '/apnews/rss',
