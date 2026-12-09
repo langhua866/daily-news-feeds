@@ -1,0 +1,8 @@
+services:
+  rsshub:
+    image: diygod/rsshub:latest
+    ports:
+      - '1200:1200'
+    environment:
+      CACHE_EXPIRE: '1800'
+      REUTERS_AUTH_TOKEN: ${REUTERS_AUTH_TOKEN:-}
