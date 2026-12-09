@@ -7,8 +7,8 @@ const sources = [
     label: 'Reuters',
     route: '/reuters/my-news',
     category: 'wire',
-    enabled: false,
-    note: 'Requires REUTERS_AUTH_TOKEN (Reuters logged-in rt_token). Disabled until token is set.',
+    enabled: true,
+    note: 'Requires REUTERS_AUTH_TOKEN (Reuters logged-in rt_token).',
   },
   {
     id: 'apnews',
