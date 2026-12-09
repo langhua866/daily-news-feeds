@@ -55,3 +55,5 @@ const sources = [
 ];
 
 module.exports = { sources };
+
+// trigger rebuild after Pages enabled
