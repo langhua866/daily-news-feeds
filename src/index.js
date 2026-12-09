@@ -64,6 +64,8 @@ async function fetchSource(src) {
       const body = await res.text();
       const safe = body
         .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[JWT_REDACTED]')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
         .replace(/<[^>]+>/g, ' ')
         .replace(/&#39;/g, "'")
         .replace(/&quot;/g, '"')
