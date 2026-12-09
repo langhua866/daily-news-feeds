@@ -1,6 +1,6 @@
-// RSSHub routes for the 7 overseas sources.
-// Each entry: { id, label, route, category, enabled }
-// route is appended to RSSHUB_URL (local container in Actions).
+// All 14 overseas sources from the news-briefing agent, mapped to RSSHub routes where available.
+// Each entry: { id, label, route, category, enabled, noRoute?, note? }
+// `noRoute: true` = RSSHub main repo has no route for this source; script skips it and records in status.json.
 const sources = [
   {
     id: 'reuters',
@@ -39,6 +39,31 @@ const sources = [
     enabled: true,
   },
   {
+    id: 'arstechnica',
+    label: 'Ars Technica',
+    route: '',
+    category: 'tech',
+    enabled: true,
+    noRoute: true,
+    note: 'No RSSHub route in DIYgod/RSSHub (998 route dirs checked). Original site has human-check.',
+  },
+  {
+    id: 'bbc',
+    label: 'BBC',
+    route: '/bbc',
+    category: 'wire',
+    enabled: true,
+  },
+  {
+    id: 'cnn',
+    label: 'CNN',
+    route: '',
+    category: 'wire',
+    enabled: true,
+    noRoute: true,
+    note: 'No RSSHub route in DIYgod/RSSHub. Earlier Tavily search returned transcripts, not articles.',
+  },
+  {
     id: 'aljazeera',
     label: 'Al Jazeera',
     route: '/aljazeera/english/news',
@@ -52,8 +77,40 @@ const sources = [
     category: 'tech',
     enabled: true,
   },
+  {
+    id: 'producthunt',
+    label: 'Product Hunt',
+    route: '/producthunt/today',
+    category: 'tech',
+    enabled: true,
+  },
+  {
+    id: 'twitterx',
+    label: 'Twitter/X trends',
+    route: '',
+    category: 'social',
+    enabled: true,
+    noRoute: true,
+    note: 'No RSSHub route. X trending is not a feed; earlier Tavily returned single posts only.',
+  },
+  {
+    id: 'reddit',
+    label: 'Reddit r/all',
+    route: '',
+    category: 'social',
+    enabled: true,
+    noRoute: true,
+    note: 'No RSSHub route in current master. Earlier Tavily search worked but extract failed.',
+  },
+  {
+    id: 'googletrends',
+    label: 'Google Trends',
+    route: '',
+    category: 'social',
+    enabled: true,
+    noRoute: true,
+    note: 'No RSSHub route. Only Google News route exists; earlier data was region-locked entertainment.',
+  },
 ];
 
 module.exports = { sources };
-
-// trigger rebuild after Pages enabled

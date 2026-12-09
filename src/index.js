@@ -102,7 +102,14 @@ ${entries}
 async function main() {
   await fs.mkdir(OUT_DIR, { recursive: true });
   const enabled = sources.filter((s) => s.enabled);
-  const results = await Promise.all(enabled.map(async (s) => [s, await fetchSource(s)]));
+  const results = await Promise.all(
+    enabled.map(async (s) => {
+      if (s.noRoute) {
+        return [s, { items: [], error: null, url: '', noRoute: true }];
+      }
+      return [s, await fetchSource(s)];
+    })
+  );
 
   const all = [];
   const byCategory = {};
@@ -120,8 +127,11 @@ async function main() {
       count: res.items.length,
       error: res.error,
       route: src.route,
+      noRoute: Boolean(src.noRoute),
+      note: src.note || '',
     });
-    console.log(`${res.error ? 'FAIL' : 'OK  '} ${src.label}: ${res.items.length} items${res.error ? ' - ' + res.error : ''}`);
+    const mark = src.noRoute ? 'N/A ' : res.error ? 'FAIL' : 'OK  ';
+    console.log(`${mark} ${src.label}: ${res.items.length} items${res.error ? ' - ' + res.error : ''}${src.noRoute ? ' - no RSSHub route' : ''}`);
   }
 
   all.sort((a, b) => {
@@ -142,9 +152,12 @@ async function main() {
     'utf8'
   );
 
-  const failed = status.filter((s) => !s.ok);
-  console.log(`\nTotal: ${all.length} items from ${status.length - failed.length}/${status.length} sources.`);
+  const failed = status.filter((s) => !s.ok && !s.noRoute);
+  const noRoute = status.filter((s) => s.noRoute);
+  const fetched = status.filter((s) => !s.noRoute);
+  console.log(`\nTotal: ${all.length} items from ${fetched.length - failed.length}/${fetched.length} routable sources.`);
   if (failed.length) console.log(`Failed: ${failed.map((s) => s.label).join(', ')}`);
+  if (noRoute.length) console.log(`No RSSHub route (skipped): ${noRoute.map((s) => s.label).join(', ')}`);
 }
 
 main().catch((e) => {
