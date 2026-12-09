@@ -65,7 +65,7 @@ async function fetchSource(src) {
       const safe = body
         .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[JWT_REDACTED]')
         .replace(/\s+/g, ' ')
-        .slice(0, 300);
+        .slice(0, 2000);
       throw new Error(`HTTP ${res.status}: ${safe}`);
     }
     const xml = await res.text();
