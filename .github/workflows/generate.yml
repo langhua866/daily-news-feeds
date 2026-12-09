@@ -31,6 +31,7 @@ jobs:
           - 1200:1200
         env:
           REUTERS_AUTH_TOKEN: ${{ secrets.REUTERS_AUTH_TOKEN }}
+          PRODUCTHUNT_ACCESS_TOKEN: ${{ secrets.PRODUCTHUNT_ACCESS_TOKEN }}
           CACHE_EXPIRE: '1800'
         options: >-
           --health-cmd "curl -sf http://localhost:1200/"
