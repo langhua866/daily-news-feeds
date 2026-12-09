@@ -60,7 +60,14 @@ async function fetchSource(src) {
       signal: ctrl.signal,
       headers: { 'User-Agent': 'daily-news-feeds/1.0 (+GitHub Actions)' },
     });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      const body = await res.text();
+      const safe = body
+        .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[JWT_REDACTED]')
+        .replace(/\s+/g, ' ')
+        .slice(0, 300);
+      throw new Error(`HTTP ${res.status}: ${safe}`);
+    }
     const xml = await res.text();
     if (/<rss|<feed/i.test(xml) === false) throw new Error('Not an RSS/Atom feed');
     const items = parseFeed(xml);
