@@ -64,8 +64,15 @@ async function fetchSource(src) {
       const body = await res.text();
       const safe = body
         .replace(/eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g, '[JWT_REDACTED]')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&#39;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&lt;/g, '<')
+        .replace(/&gt;/g, '>')
+        .replace(/&amp;/g, '&')
         .replace(/\s+/g, ' ')
-        .slice(0, 2000);
+        .trim()
+        .slice(0, 1000);
       throw new Error(`HTTP ${res.status}: ${safe}`);
     }
     const xml = await res.text();
